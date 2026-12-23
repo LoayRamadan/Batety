@@ -49,7 +49,7 @@ $('giftBtn').addEventListener('click',()=>{
 // 2. Random photo from existing gallery
 let lastPhoto=-1;
 function showPhoto(){
- if(!photos.length){$('memoryTitle').textContent='ضيفي ملف gallery-data.js عشان تظهر الصور';return;}
+ if(!photos.length){$('memoryTitle').textContent='ضيفي ملف gallery-data8.js عشان تظهر الصور';return;}
  lastPhoto=chooseDifferent(photos,lastPhoto);
  const p=photos[lastPhoto], img=$('memoryImg');
  img.hidden=true;$('memoryPlaceholder').hidden=false;$('memoryTitle').textContent=p.title || p.file;
