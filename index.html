@@ -163,6 +163,7 @@
                     <a href="#timeline" class="hover:text-rose-400 transition-colors">شريط ذكرياتنا</a>
                     <a href="#gallery" class="hover:text-rose-400 transition-colors">معرض الصور</a>
                     <a href="#love-jar" class="hover:text-rose-400 transition-colors">برطمان الحب</a>
+                    <a href="gallery.html" class="hover:text-rose-400 transition-colors">ألبوم ذكرياتنا</a>
                 </div>
 
                 <!-- Control Buttons -->
@@ -479,13 +480,46 @@
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
         /* ================= 1. PASSCODE & UNLOCK ================= */
-        const FIXED_PASSCODE = "3826"; 
+
+
+//.........................
+
+        const FIXED_PASSCODE = "3826";
+
+// Remember that the website has been unlocked
+const UNLOCK_KEY = "ourLoveSiteUnlocked";
+
+// Automatically unlock if the password was entered before
+function checkPreviousUnlock() {
+    try {
+        if (sessionStorage.getItem(UNLOCK_KEY) === "true") {
+            const lockScreen = document.getElementById('lockScreen');
+            const mainContent = document.getElementById('mainContent');
+
+            lockScreen.style.display = 'none';
+            mainContent.classList.remove('opacity-0');
+        }
+    } catch (error) {
+        console.warn("Session storage unavailable:", error);
+    }
+}
+
+checkPreviousUnlock();
+
+
+//............................
 
         function unlockSite(e) {
             e.preventDefault();
             const input = document.getElementById('passcodeInput').value.trim().toLowerCase();
 
             if (input === FIXED_PASSCODE || input === "إسراء" || input === "اسراء") {
+                // Save successful unlock for this browser session
+try {
+    sessionStorage.setItem("ourLoveSiteUnlocked", "true");
+} catch (error) {
+    console.warn("Could not save the session:", error);
+}
                 const lockScreen = document.getElementById('lockScreen');
                 const mainContent = document.getElementById('mainContent');
                 
