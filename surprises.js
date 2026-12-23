@@ -1,3 +1,12 @@
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+import {
+  getDatabase,
+  ref,
+  set,
+  onValue,
+  get
+} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js';
+
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -68,7 +77,7 @@ $('spinBtn').addEventListener('click',()=>{
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)done();else setTimeout(done,3600);
 });
 
-// 4. Future dreams - local persistence with graceful fallback
+// 4. Future dreams - local cache + Firebase Realtime Database sync
 const STORE='esraa-loay-dreams-v1';
 const defaults=[
  {text:'نتفرج على الغروب سوا 🌅',done:false},
@@ -77,13 +86,55 @@ const defaults=[
  {text:'نعمل ألبوم صور مطبوع 📸',done:false},
  {text:'نحقق حلم كبير بنخططله سوا 🏡',done:false}
 ];
-let dreams=defaults.map(d=>({...d}));
-try{
- const saved=JSON.parse(localStorage.getItem(STORE));
- if(Array.isArray(saved))dreams=saved.filter(d=>d&&typeof d.text==='string'&&d.text.length<=100&&typeof d.done==='boolean').slice(0,60);
-}catch(e){}
-function saveDreams(){try{localStorage.setItem(STORE,JSON.stringify(dreams));}catch(e){$('dreamCount').textContent='تعذر الحفظ على المتصفح ده؛ التغييرات مؤقتة.'}}
-function renderDreams(){
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyBlxCqXjFUSV-CBiYL0bnsoMjq7b8HkyJQ',
+  authDomain: 'batety-sync.firebaseapp.com',
+  databaseURL: 'https://batety-sync-default-rtdb.firebaseio.com/', // Replace with your exact Realtime Database URL
+  projectId: 'batety-sync',
+  storageBucket: 'batety-sync.firebasestorage.app',
+  messagingSenderId: '308804311644',
+  appId: '1:308804311644:web:d24cb2bd55445990c56499'
+};
+
+function sanitizeDreams(raw) {
+  if (!Array.isArray(raw)) return null;
+  return raw
+    .filter(d => d && typeof d.text === 'string' && d.text.length <= 100 && typeof d.done === 'boolean')
+    .slice(0, 60)
+    .map(d => ({ text: d.text, done: d.done }));
+}
+
+let dreams = defaults.map(d => ({ ...d }));
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE));
+  const clean = sanitizeDreams(saved);
+  if (clean) dreams = clean;
+} catch (e) {}
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const dreamsRef = ref(db, 'batety/dreams');
+let suppressNextSnapshot = false;
+
+function writeLocalCache() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(dreams));
+  } catch (e) {
+    $('dreamCount').textContent = 'تعذر الحفظ على المتصفح ده؛ التغييرات مؤقتة.';
+  }
+}
+
+function saveDreams() {
+  writeLocalCache();
+  suppressNextSnapshot = true;
+  set(dreamsRef, dreams).catch(() => {
+    suppressNextSnapshot = false;
+    $('dreamCount').textContent = 'تعذر المزامنة الآن؛ محفوظ مؤقتًا على الجهاز.';
+  });
+}
+
+function renderDreams() {
  const grid=$('dreamItems');grid.replaceChildren();
  dreams.forEach((dream,i)=>{
   const row=document.createElement('div');row.className='dream-item';
@@ -96,12 +147,35 @@ function renderDreams(){
  });
  $('dreamCount').textContent='حققنا '+dreams.filter(d=>d.done).length+' من '+dreams.length+' أحلام ❤️';
 }
+
 $('dreamForm').addEventListener('submit',e=>{
  e.preventDefault();const input=$('dreamInput'),text=input.value.trim();
  if(!text||text.length>100||dreams.length>=60){$('dreamCount').textContent='اكتبي حلم من 1 لـ100 حرف (الحد 60 حلم).';return;}
  dreams.push({text,done:false});saveDreams();renderDreams();input.value='';
 });
+
 renderDreams();
+
+// Seed cloud once if empty, then subscribe to live changes from any device
+get(dreamsRef).then(snap => {
+  if (!snap.exists()) {
+    suppressNextSnapshot = true;
+    return set(dreamsRef, dreams);
+  }
+}).catch(() => {});
+
+onValue(dreamsRef, snap => {
+  if (suppressNextSnapshot) {
+    suppressNextSnapshot = false;
+    return;
+  }
+  if (!snap.exists()) return;
+  const clean = sanitizeDreams(snap.val());
+  if (!clean) return;
+  dreams = clean;
+  writeLocalCache();
+  renderDreams();
+});
 
 // 5. Site-based quiz - all answers are based on pages/photos, not invented relationship facts
 const questions=[
@@ -127,7 +201,7 @@ function showQuestion(){
   btn.addEventListener('click',()=>{if(i===entry.answer)score++;qIndex++;showQuestion()});grid.append(btn);
  });box.append(p,h,grid);
 }
-$('quizRestart').addEventListener('click',()=>{qIndex=0;score=0;$('quizRestart').hidden=true;showQuestion()});showQuestion();
+$('quizRestart').addEventListener('click',()=>{qIndex=0;score=0;$('quizRestart').hidden=true;showQuestion()});showQuestion()
 
 // 6. Standalone envelopes - not connected to the paused two-way letter feature
 const envelopes=[
