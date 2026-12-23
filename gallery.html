@@ -1,32 +1,394 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ألبوم ذكرياتنا ❤️</title>
-<style>
-:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#090a16;color:#ffe3e9}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 5%,#531329,transparent 44%),radial-gradient(ellipse at 10% 85%,#2b163c,transparent 44%),#090a16}button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #a744693c}.brand{font-size:1.4rem;font-weight:800;color:#ff9ab9}.navlinks{display:flex;gap:12px}.navlinks a,.btn{padding:12px 20px;border:1px solid #96375e;border-radius:24px;background:#371526;color:#fff5f8}.navlinks a:hover,.btn:hover{background:#a92c58}.hero{text-align:center;padding:67px 0 40px}.hero h1{font-size:clamp(2.3rem,6vw,4.6rem);color:#ffa1bb;margin:18px 0}.hero p{color:#ffd0dc;line-height:1.9}.eyebrow{color:#fc91ae;letter-spacing:1px}.tools{display:flex;gap:12px;align-items:center;margin-bottom:25px;flex-wrap:wrap}.tools input,.tools select{flex:1 1 190px;min-width:0;background:#271b32;border:1px solid #8b4566;border-radius:13px;color:#fff;padding:14px}.tools select{max-width:270px}.tools span{color:#f4a2b7}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:24px;padding-bottom:60px}.card{min-width:0;text-align:center;border:1px solid #993c60;border-radius:20px;background:#271625;padding:13px 13px 19px;color:#ffe2ea;transition:transform .24s,box-shadow .24s}.card:hover,.card:focus-visible{transform:translateY(-7px) rotate(-1deg);box-shadow:0 15px 30px #f43f5e30}.card img{display:block;width:100%;height:230px;object-fit:cover;background:#3b223e;border-radius:13px}.card strong{font-size:1.18rem;display:block;margin-top:15px}.card small{color:#eb8aab}.missing{margin-top:9px;color:#ffd1db;background:#5d1e39;border-radius:9px;padding:6px;font-size:12px}.empty{text-align:center;color:#fda4af}.lightbox{position:fixed;inset:0;background:#05030bed;display:flex;align-items:center;justify-content:center;z-index:20;padding:15px}.lightbox[hidden],[hidden]{display:none!important}.viewer{text-align:center;max-width:min(95vw,960px)}.viewer img{max-height:75vh;max-width:100%;object-fit:contain;border-radius:16px}.viewer p{color:#ffccd9;font-size:1.25rem}.buttons{display:flex;gap:10px;justify-content:center;margin-bottom:14px}.btn{border-radius:12px;padding:10px 15px}.footer{text-align:center;padding:20px 0 50px;color:#ed9ab2}@media(max-width:650px){.nav{justify-content:center}.hero{padding:40px 0 25px}}
-</style>
-</head><body>
-<div class="wrap">
-<nav class="nav"><a href="index.html" class="brand">❤️ عالمنا الفلاحي</a><div class="navlinks"><a href="index.html">🏠 الرئيسية</a><a href="surprises.html" aria-current="page">🎁 عالم مفاجآتنا</a></div></nav>
-<header class="hero"><span class="eyebrow">كل لحظة معاكي ليها مكان في قلبي</span><h1>ألبوم ذكرياتنا يا بطتي 📸</h1><p>كل صورة حكاية وضحكتك أجمل فصل فيها. اضغطي على أي صورة وشوفيها بحجم كبير ❤️</p></header>
-<div class="tools"><input id="search" type="search" placeholder="دوّري على ذكرى..." aria-label="البحث في الصور"><select id="filter" aria-label="تصفية الصور"><option value="">كل الصور</option></select><span id="count" aria-live="polite"></span></div>
-<main><div id="grid" class="grid"></div><p class="empty" id="empty" hidden>مفيش صور مطابقة ❤️</p></main>
-<footer class="footer">كل صورة مننا حكاية حب ❤️</footer></div>
-<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden><div class="viewer"><div class="buttons"><button type="button" id="prev" class="btn">❮ السابقة</button><button type="button" id="close" class="btn">إغلاق ✕</button><button type="button" id="next" class="btn">التالية ❯</button></div><img id="large" alt=""><p id="caption"></p></div></div>
-<script src="gallery-data8.js"></script>
-<script>
-(()=>{
- const photos=Array.isArray(window.LOVE_PHOTOS)?window.LOVE_PHOTOS:[],$=id=>document.getElementById(id);
- const grid=$('grid'),filter=$('filter'),search=$('search'),overlay=$('lightbox');let visible=[],index=0,lastFocus=null;
- for(const group of [...new Set(photos.map(p=>p.group||'ذكريات'))]){const opt=document.createElement('option');opt.value=group;opt.textContent=group;filter.append(opt)}
- function render(){const q=search.value.trim().toLocaleLowerCase('ar');visible=photos.filter(p=>(!filter.value||(p.group||'ذكريات')===filter.value)&&(!q||(p.title||'').toLocaleLowerCase('ar').includes(q)));grid.replaceChildren();
- visible.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='card';const img=document.createElement('img');img.src=p.file;img.alt=p.title||'ذكرى جميلة';img.loading='lazy';
- img.addEventListener('error',()=>{const n=document.createElement('div');n.className='missing';n.textContent='الصورة مش موجودة: '+p.file;b.insertBefore(n,b.querySelector('strong'))},{once:true});
- const title=document.createElement('strong');title.textContent=p.title||'ذكرى جميلة';const group=document.createElement('small');group.textContent=p.group||'ذكريات';b.append(img,title,group);b.addEventListener('click',()=>open(i,b));grid.append(b)});$('count').textContent=visible.length+' صورة';$('empty').hidden=visible.length!==0}
- function show(){const p=visible[index];if(!p)return;$('large').src=p.file;$('large').alt=p.title||'ذكرى';$('caption').textContent=p.title||'ذكرى جميلة'}
- function open(i,focus){index=i;lastFocus=focus;overlay.hidden=false;document.body.style.overflow='hidden';show();$('close').focus()}
- function close(){overlay.hidden=true;document.body.style.overflow='';$('large').removeAttribute('src');lastFocus?.focus()}
- $('close').addEventListener('click',close);$('prev').addEventListener('click',()=>{index=(index-1+visible.length)%visible.length;show()});$('next').addEventListener('click',()=>{index=(index+1)%visible.length;show()});overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(overlay.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('prev').click();if(e.key==='ArrowLeft')$('next').click()});search.addEventListener('input',render);filter.addEventListener('change',render);render();
-})();
-</script></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ألبوم ذكرياتنا ❤️</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #090a16;
+      color: #ffe3e9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 80% 5%, #531329, transparent 44%),
+        radial-gradient(ellipse at 10% 85%, #2b163c, transparent 44%),
+        #090a16;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #a744693c;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ff9ab9;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 12px;
+    }
+
+    .navlinks a,
+    .btn {
+      padding: 12px 20px;
+      border: 1px solid #96375e;
+      border-radius: 24px;
+      background: #371526;
+      color: #fff5f8;
+    }
+
+    .navlinks a:hover,
+    .btn:hover {
+      background: #a92c58;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 67px 0 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 4.6rem);
+      color: #ffa1bb;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      color: #ffd0dc;
+      line-height: 1.9;
+    }
+
+    .eyebrow {
+      color: #fc91ae;
+      letter-spacing: 1px;
+    }
+
+    .tools {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .tools input,
+    .tools select {
+      flex: 1 1 190px;
+      min-width: 0;
+      background: #271b32;
+      border: 1px solid #8b4566;
+      border-radius: 13px;
+      color: #fff;
+      padding: 14px;
+    }
+
+    .tools select {
+      max-width: 270px;
+    }
+
+    .tools span {
+      color: #f4a2b7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 24px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      min-width: 0;
+      text-align: center;
+      border: 1px solid #993c60;
+      border-radius: 20px;
+      background: #271625;
+      padding: 13px 13px 19px;
+      color: #ffe2ea;
+      transition: transform .24s, box-shadow .24s;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-7px) rotate(-1deg);
+      box-shadow: 0 15px 30px #f43f5e30;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #3b223e;
+      border-radius: 13px;
+    }
+
+    .card strong {
+      font-size: 1.18rem;
+      display: block;
+      margin-top: 15px;
+    }
+
+    .card small {
+      color: #eb8aab;
+    }
+
+    .missing {
+      margin-top: 9px;
+      color: #ffd1db;
+      background: #5d1e39;
+      border-radius: 9px;
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #fda4af;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: #05030bed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 15px;
+    }
+
+    .lightbox[hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .viewer {
+      text-align: center;
+      max-width: min(95vw, 960px);
+    }
+
+    .viewer img {
+      max-height: 75vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .viewer p {
+      color: #ffccd9;
+      font-size: 1.25rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border-radius: 12px;
+      padding: 10px 15px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 0 50px;
+      color: #ed9ab2;
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 40px 0 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="index.html" class="brand">❤️ عالمنا الفلاحي</a>
+      <div class="navlinks">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="surprises.html" aria-current="page">🎁 عالم مفاجآتنا</a>
+       
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">كل لحظة معاكي ليها مكان في قلبي</span>
+      <h1>ألبوم ذكرياتنا يا بطتي 📸</h1>
+      <p>كل صورة حكاية وضحكتك أجمل فصل فيها. اضغطي على أي صورة وشوفيها بحجم كبير ❤️</p>
+    </header>
+
+    <div class="tools">
+      <input id="search" type="search" placeholder="دوّري على ذكرى..." aria-label="البحث في الصور">
+      <select id="filter" aria-label="تصفية الصور">
+        <option value="">كل الصور</option>
+      </select>
+      <span id="count" aria-live="polite"></span>
+    </div>
+
+    <main>
+      <div id="grid" class="grid"></div>
+      <p class="empty" id="empty" hidden>مفيش صور مطابقة ❤️</p>
+    </main>
+
+    <footer class="footer">كل صورة مننا حكاية حب ❤️</footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+    <div class="viewer">
+      <div class="buttons">
+        <button type="button" id="prev" class="btn">❮ السابقة</button>
+        <button type="button" id="close" class="btn">إغلاق ✕</button>
+        <button type="button" id="next" class="btn">التالية ❯</button>
+      </div>
+      <img id="large" alt="">
+      <p id="caption"></p>
+    </div>
+  </div>
+
+  <script src="gallery-data8.js"></script>
+  <script>
+    (() => {
+      const photos = Array.isArray(window.LOVE_PHOTOS) ? window.LOVE_PHOTOS : [],
+        $ = id => document.getElementById(id);
+      const grid = $('grid'),
+        filter = $('filter'),
+        search = $('search'),
+        overlay = $('lightbox');
+      let visible = [],
+        index = 0,
+        lastFocus = null;
+
+      for (const group of [...new Set(photos.map(p => p.group || 'ذكريات'))]) {
+        const opt = document.createElement('option');
+        opt.value = group;
+        opt.textContent = group;
+        filter.append(opt);
+      }
+
+      function render() {
+        const q = search.value.trim().toLocaleLowerCase('ar');
+        visible = photos.filter(p => (!filter.value || (p.group || 'ذكريات') === filter.value) && (!q || (p.title || '').toLocaleLowerCase('ar').includes(q)));
+        grid.replaceChildren();
+        visible.forEach((p, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'card';
+          const img = document.createElement('img');
+          img.src = p.file;
+          img.alt = p.title || 'ذكرى جميلة';
+          img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            const n = document.createElement('div');
+            n.className = 'missing';
+            n.textContent = 'الصورة مش موجودة: ' + p.file;
+            b.insertBefore(n, b.querySelector('strong'));
+          }, { once: true });
+          const title = document.createElement('strong');
+          title.textContent = p.title || 'ذكرى جميلة';
+          const group = document.createElement('small');
+          group.textContent = p.group || 'ذكريات';
+          b.append(img, title, group);
+          b.addEventListener('click', () => open(i, b));
+          grid.append(b);
+        });
+        $('count').textContent = visible.length + ' صورة';
+        $('empty').hidden = visible.length !== 0;
+      }
+
+      function show() {
+        const p = visible[index];
+        if (!p) return;
+        $('large').src = p.file;
+        $('large').alt = p.title || 'ذكرى';
+        $('caption').textContent = p.title || 'ذكرى جميلة';
+      }
+
+      function open(i, focus) {
+        index = i;
+        lastFocus = focus;
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+        show();
+        $('close').focus();
+      }
+
+      function close() {
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+        $('large').removeAttribute('src');
+        lastFocus?.focus();
+      }
+
+      $('close').addEventListener('click', close);
+      $('prev').addEventListener('click', () => {
+        index = (index - 1 + visible.length) % visible.length;
+        show();
+      });
+      $('next').addEventListener('click', () => {
+        index = (index + 1) % visible.length;
+        show();
+      });
+      overlay.addEventListener('click', e => {
+        if (e.target === overlay) close();
+      });
+      document.addEventListener('keydown', e => {
+        if (overlay.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') $('prev').click();
+        if (e.key === 'ArrowLeft') $('next').click();
+      });
+      search.addEventListener('input', render);
+      filter.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
