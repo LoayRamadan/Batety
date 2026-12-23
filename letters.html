@@ -1,12 +1,102 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جوابات حبنا 💌</title><link rel="stylesheet" href="theme.css"></head>
-<body><div class="wrap"><nav class="nav"><a class="brand" href="index.html">❤️ عالمنا الفلاحي</a><div class="links"><a href="index.html">الرئيسية</a><a href="gallery.html">ألبومنا 📸</a><a href="letters.html" aria-current="page">رسايلنا</a></div></nav>
-<header class="hero"><div class="eyebrow">رسالة منك تقدر تغير اليوم كله</div><h1>جوابات حبنا 💌</h1><p>مساحة خاصة ليا وليكي، نكتب فيها اللي في قلوبنا ونفضل فاكرين كل كلمة حلوة.</p></header>
-<div id="setupWarning" class="status" hidden>لازم تضبط ملف firebase-config.js الأول. شوف التعليمات في README.md.</div>
-<section id="loginSection" class="panel auth-panel"><h2 class="section-title">ادخل/ي لعالم رسايلنا 🔐</h2><p class="muted">كل واحد يدخل بإيميله وباسورده الخاص. كلمة سر الموقع الأساسي منفصلة عن حسابات الرسايل.</p><form id="loginForm"><label class="label" for="email">الإيميل</label><input id="email" class="field" type="email" required autocomplete="username"><label class="label" for="password">كلمة السر</label><input id="password" class="field" type="password" required autocomplete="current-password"><button id="loginBtn" class="btn" style="width:100%;margin-top:18px">دخول ❤️</button></form><p id="loginStatus" class="status" role="status" hidden></p></section>
-<div id="appSection" hidden>
-<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><div><strong id="welcome"></strong><p class="muted" style="margin:5px 0">كتابة الرسايل بتوصل بين الحسابين مباشرة.</p></div><div class="row"><button class="btn secondary" id="notifyBtn" type="button">🔔 تفعيل الإشعارات</button><button class="btn secondary" id="logoutBtn" type="button">خروج</button></div></div><p id="notifyStatus" class="muted" aria-live="polite"></p></div>
-<div class="layout"><section class="panel"><h2 class="section-title">اكتب جواب من قلبك 💗</h2><form id="letterForm"><label class="label" for="title">عنوان الجواب</label><input id="title" class="field" maxlength="100" required placeholder="إلى أحلى حد في الدنيا..."><label class="label" for="body">الكلام اللي جوا قلبك</label><textarea id="body" class="field" maxlength="10000" required placeholder="حبيت أقولك النهاردة..."></textarea><button id="sendBtn" class="btn" style="width:100%;margin-top:15px">ابعتي/ابعت الجواب 💌</button></form><p id="sendStatus" class="status" role="status" hidden></p></section>
-<section class="panel"><h2 class="section-title">صندوق الجوابات ✨</h2><div class="letters-tabs"><button class="btn secondary" id="inboxTab" type="button" aria-pressed="true">الوارد 💌</button><button class="btn secondary" id="sentTab" type="button" aria-pressed="false">المرسل ❤️</button></div><div id="letterList" class="stack" aria-live="polite"><p class="muted">تحميل الجوابات...</p></div></section></div></div>
-</div>
-<div id="readOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="قراءة الجواب" hidden><div class="panel" style="width:min(100%,640px);max-height:85vh;overflow:auto"><div class="row" style="justify-content:space-between"><h2 id="readTitle" class="section-title"></h2><button id="readClose" class="btn secondary" type="button">✕</button></div><p id="readMeta" class="muted"></p><p id="readBody" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:2"></p></div></div>
-<footer class="footer">كل جواب ذكرى جديدة 💗</footer><script type="module" src="letters.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>جوابات حبنا 💌</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">❤️ عالمنا الفلاحي</a>
+      <div class="links">
+        <a href="index.html">الرئيسية</a>
+        <a href="gallery.html">ألبومنا 📸</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">رسالة منك تقدر تغير اليوم كله</div>
+      <h1>جوابات حبنا 💌</h1>
+      <p>مساحة خاصة ليا وليكي، نكتب فيها اللي في قلوبنا ونفضل فاكرين كل كلمة حلوة.</p>
+    </header>
+
+    <div id="setupWarning" class="status" hidden>
+      لازم تضبط ملف firebase-config.js الأول. شوف التعليمات في README.md.
+    </div>
+
+    <section id="loginSection" class="panel auth-panel">
+      <h2 class="section-title">ادخل/ي لعالم رسايلنا 🔐</h2>
+      <p class="muted">كل واحد يدخل بإيميله وباسورده الخاص. كلمة سر الموقع الأساسي منفصلة عن حسابات الرسايل.</p>
+      <form id="loginForm">
+        <label class="label" for="email">الإيميل</label>
+        <input id="email" class="field" type="email" required autocomplete="username">
+
+        <label class="label" for="password">كلمة السر</label>
+        <input id="password" class="field" type="password" required autocomplete="current-password">
+
+        <button id="loginBtn" class="btn" style="width:100%;margin-top:18px">دخول ❤️</button>
+      </form>
+      <p id="loginStatus" class="status" role="status" hidden></p>
+    </section>
+
+    <div id="appSection" hidden>
+      <div class="panel" style="margin-bottom:20px">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <strong id="welcome"></strong>
+            <p class="muted" style="margin:5px 0">كتابة الرسايل بتوصل بين الحسابين مباشرة.</p>
+          </div>
+          <div class="row">
+            <button class="btn secondary" id="notifyBtn" type="button">🔔 تفعيل الإشعارات</button>
+            <button class="btn secondary" id="logoutBtn" type="button">خروج</button>
+          </div>
+        </div>
+        <p id="notifyStatus" class="muted" aria-live="polite"></p>
+      </div>
+
+      <div class="layout">
+        <section class="panel">
+          <h2 class="section-title">اكتب جواب من قلبك 💗</h2>
+          <form id="letterForm">
+            <label class="label" for="title">عنوان الجواب</label>
+            <input id="title" class="field" maxlength="100" required placeholder="إلى أحلى حد في الدنيا...">
+
+            <label class="label" for="body">الكلام اللي جوا قلبك</label>
+            <textarea id="body" class="field" maxlength="10000" required placeholder="حبيت أقولك النهاردة..."></textarea>
+
+            <button id="sendBtn" class="btn" style="width:100%;margin-top:15px">ابعتي/ابعت الجواب 💌</button>
+          </form>
+          <p id="sendStatus" class="status" role="status" hidden></p>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">صندوق الجوابات ✨</h2>
+          <div class="letters-tabs">
+            <button class="btn secondary" id="inboxTab" type="button" aria-pressed="true">الوارد 💌</button>
+            <button class="btn secondary" id="sentTab" type="button" aria-pressed="false">المرسل ❤️</button>
+          </div>
+          <div id="letterList" class="stack" aria-live="polite">
+            <p class="muted">تحميل الجوابات...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="readOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="قراءة الجواب" hidden>
+    <div class="panel" style="width:min(100%,640px);max-height:85vh;overflow:auto">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="readTitle" class="section-title"></h2>
+        <button id="readClose" class="btn secondary" type="button">✕</button>
+      </div>
+      <p id="readMeta" class="muted"></p>
+      <p id="readBody" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:2"></p>
+    </div>
+  </div>
+
+  <footer class="footer">كل جواب ذكرى جديدة 💗</footer>
+  <script type="module" src="letters.js"></script>
+</body>
+</html>
