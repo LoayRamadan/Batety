@@ -1,0 +1,17 @@
+HOME LOGIN UPGRADE - Firebase Authentication
+
+1. Back up your existing Main-Site.html.
+2. Rename Main-Site-Firebase.html to Main-Site.html and put it in the same folder as your existing website. (Or keep the new filename and use that URL.)
+3. Put main-auth.js next to Main-Site.html.
+4. Keep your EXISTING firebase-config.js (the one already working with letters.js) in that same folder. This ZIP intentionally does not include or overwrite it.
+5. Make sure firebase-config.js exports BOTH firebaseConfig and people, with people.loay.uid and people.esraa.uid set to the same two Firebase Auth UIDs as letters.js.
+6. Test on localhost and your HTTPS GitHub Pages URL. Do not test using file://.
+7. Sign in using one of the two existing Firebase email/password accounts. Navigate to the gallery and back: the signed-in Firebase session is restored without another password prompt.
+
+The old 3826 and name-based password shortcuts, the hint revealing 3826, and the sessionStorage unlock bypass are removed. Login uses Firebase Auth and checks the two allowed UIDs.
+
+The original lock card's dark/pink styling, logo, title, button and animation remain. It now has email + password inputs. The main site sections, counter, music, photos, navigation and heart animations are preserved.
+
+IMPORTANT SECURITY: This prevents the MAIN page from displaying for unauthenticated visitors, but it is NOT true protection for static files on a public host. Anyone with a direct URL can still download publicly hosted HTML/photos. To actually make all media private, use authenticated hosting or protected storage and appropriate server-side rules.
+
+The Firebase Auth login may persist across tabs/browser restarts according to your project's persistence setting. It does not depend on the old sessionStorage flag.
