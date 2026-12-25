@@ -356,6 +356,7 @@ let couponStates = { esraa: {}, loay: {} };
 let couponsLoaded = true;
 let couponBusy = false;
 let historyVisible = false;
+let ignoreNextCouponSnapshot = false;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function syncCouponAdminBar(canRecharge) {
@@ -541,6 +542,7 @@ async function rechargeOwnerCoupons(owner) {
   renderCoupons();
   try {
     const items = COUPONS_BY_PERSON[owner] || [];
+    ignoreNextCouponSnapshot = true;
     await Promise.all(items.map(c => set(ref(db, couponPath(owner, c.id)), null)));
     couponStates = {
       ...couponStates,
@@ -548,6 +550,7 @@ async function rechargeOwnerCoupons(owner) {
     };
     couponMessage(`تم شحن كوبونات ${couponPerson(owner)} بالكامل 🔄❤️`);
   } catch (e) {
+    ignoreNextCouponSnapshot = false;
     console.error('Recharge error:', e);
     couponMessage(`تعذر شحن كوبونات ${couponPerson(owner)}: ${e?.code || e?.message || 'تحقق من صلاحيات Firebase'}`);
   } finally {
@@ -639,6 +642,11 @@ redeemForm?.addEventListener('submit', async e => {
 });
 toggleHistoryBtn?.addEventListener('click', () => setHistoryVisible(!historyVisible));
 onValue(couponsRef, snap => {
+  if (ignoreNextCouponSnapshot) {
+    ignoreNextCouponSnapshot = false;
+    renderCoupons();
+    return;
+  }
   const raw = snap.val() || {};
   couponStates = {
     esraa: raw.esraa && typeof raw.esraa === 'object' ? raw.esraa : {},
@@ -774,3 +782,8 @@ onAuthStateChanged(auth, (user) => {
 
 renderLikely();
 })();
+//```[cite: 10, 11, 13]
+
+//### Final Check Before Deploying
+//* If you are viewing `127.0.0.1:5500/surprises.html` vs `loayramadan.github.io/Batety/surprises.html`, make sure both places have the updated `surprises.js` file (commit & push if testing on GitHub Pages) and hard-refresh (`Ctrl + Shift + R`)[cite: 11, 14, 15].
+//* Make sure the Firebase Realtime Database rules are published so `set(..., null)` on `batety/coupons/esraa/<id>` and `runTransaction` writes succeed cleanly[cite: 13].
