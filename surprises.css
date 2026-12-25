@@ -10,6 +10,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -447,6 +451,245 @@ a {
   white-space: pre-wrap;
 }
 
+/* 07 Love coupons */
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: right;
+}
+
+.coupon-ticket {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px dashed #ac4b72;
+  border-radius: 17px;
+  background: #2c1b32;
+}
+
+.coupon-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.coupon-tag {
+  border-radius: 99px;
+  padding: 4px 9px;
+  background: #63304a;
+  color: #ffc5d7;
+  font-size: 0.72rem;
+}
+
+.coupon-ticket h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+  color: #ffe2ed;
+}
+
+.coupon-ticket p {
+  font-size: 0.82rem;
+  color: #dcc0cb;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.coupon-ticket .btn {
+  width: 100%;
+  padding: 11px 8px;
+  font-size: 0.85rem;
+}
+
+.coupon-ticket.redeemed {
+  opacity: 0.68;
+  border-style: solid;
+}
+
+.coupon-code {
+  margin: 12px auto;
+  padding: 12px;
+  border: 1px dashed #ffa2c2;
+  border-radius: 12px;
+  letter-spacing: 0.3em;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  color: #fff;
+  background: #47243d;
+  user-select: all;
+}
+
+.coupon-redeem-form {
+  max-width: 570px;
+  margin: 25px auto 0;
+  text-align: right;
+}
+
+.coupon-redeem-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: #ffc8d9;
+  font-weight: bold;
+}
+
+.coupon-redeem-row {
+  display: flex;
+  gap: 12px;
+}
+
+.coupon-redeem-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #a24b71;
+  border-radius: 12px;
+  background: #282036;
+  color: #fff;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.coupon-history-toggle {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Coupon status and redemption history */
+.coupon-history {
+  margin: 18px auto 0;
+  max-width: 820px;
+  padding: 20px;
+  border: 1px solid #80415d;
+  border-radius: 18px;
+  background: #24192e;
+  text-align: right;
+}
+
+.coupon-history h3 {
+  margin: 0 0 15px;
+  color: #ffc3d6;
+}
+
+.coupon-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.coupon-stat {
+  border: 1px solid #99506d;
+  border-radius: 999px;
+  background: #3d263e;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.coupon-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.coupon-history-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 15px;
+  border: 1px solid #65334e;
+  border-radius: 12px;
+  background: #302038;
+  overflow-wrap: anywhere;
+}
+
+.coupon-history-list strong {
+  color: #ffe0e9;
+}
+
+.coupon-history-list span {
+  color: #e6b8c9;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.coupon-admin-bar {
+  margin: 14px auto 0;
+  padding: 12px 14px;
+  max-width: 680px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px dashed #d6688e;
+  border-radius: 15px;
+  background: #361d36;
+}
+
+.coupon-admin-bar .btn {
+  padding: 9px 14px;
+  font-size: 0.85rem;
+}
+
+/* 08 Who's more likely */
+.likely-card {
+  max-width: 760px;
+  margin: auto;
+  padding: 22px;
+  background: #241a31;
+  border: 1px solid #4f334f;
+  border-radius: 17px;
+}
+
+.question-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #66314d;
+  border: 1px solid #cb648e;
+  border-radius: 30px;
+  font-size: 0.8rem;
+}
+
+.likely-card h3 {
+  color: #ffe5ed;
+  margin: 18px 0;
+  font-size: 1.15rem;
+}
+
+.likely-choices,
+.likely-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.likely-choice.selected {
+  outline: 2px solid #ffccdb;
+  outline-offset: 2px;
+}
+
+.likely-card .result {
+  min-height: 55px;
+  margin: 17px auto;
+  padding: 14px;
+}
+
+.likely-controls {
+  margin-top: 14px;
+}
+
 /* Footer & Utilities */
 footer {
   padding: 40px 12px 55px;
@@ -467,6 +710,12 @@ footer {
 }
 
 /* Responsive & Accessibility */
+@media (max-width: 760px) {
+  .coupon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 570px) {
   .site-header {
     justify-content: center;
@@ -482,6 +731,20 @@ footer {
 
   .feature-nav a {
     font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .coupon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .likely-card {
+    padding: 14px;
+  }
+
+  .coupon-redeem-row {
+    flex-direction: column;
   }
 }
 
