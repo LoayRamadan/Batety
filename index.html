@@ -66,6 +66,8 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(244, 63, 94, 0.6);
         }
+        nav .overflow-x-auto { scrollbar-width: thin; scrollbar-color: rgba(251,113,133,.45) transparent; }
+        nav .overflow-x-auto a { flex-shrink: 0; white-space: nowrap; }
         .polaroid-card {
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -111,36 +113,21 @@
 
             <div>
                 <h1 class="font-aref text-3xl font-bold text-rose-100 mb-2">عالمنا الفلاحي يا بطتي ❤️</h1>
-                <p class="text-rose-200/80 text-sm font-light">أدخلي كلمة السر السرية الخاصة بنا لفتح موقعنا</p>
+                <p class="text-rose-200/80 text-sm font-light">ادخلي بإيميلك وكلمة سر حسابك لفتح عالمنا</p>
             </div>
 
-            <!-- Lock Form -->
-            <form id="passcodeForm" onsubmit="unlockSite(event)" class="space-y-4">
+            <form id="passcodeForm" class="space-y-4">
+                <label for="loginEmail" class="block text-right text-sm text-rose-200">الإيميل</label>
+                <input id="loginEmail" type="email" required autocomplete="username" placeholder="الإيميل الخاص بيكي..." class="w-full px-5 py-3.5 bg-slate-800/80 border border-rose-500/40 rounded-2xl text-center text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-400 shadow-inner">
+                <label for="passcodeInput" class="block text-right text-sm text-rose-200">كلمة السر</label>
                 <div class="relative">
-                    <input type="password" id="passcodeInput" placeholder="أدخلي كلمة السر الخاصة بنا..." 
-                           class="w-full px-5 py-3.5 bg-slate-800/80 border border-rose-500/40 rounded-2xl text-center text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-transparent transition-all shadow-inner">
-                    <button type="button" onclick="togglePasscodeVisibility()" class="absolute left-4 top-1/2 -translate-y-1/2 text-rose-300/60 hover:text-rose-200">
-                        <i id="eyeIcon" data-lucide="eye" class="w-5 h-5"></i>
-                    </button>
+                    <input id="passcodeInput" type="password" required autocomplete="current-password" placeholder="كلمة سر حسابك..." class="w-full px-5 py-3.5 bg-slate-800/80 border border-rose-500/40 rounded-2xl text-center text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-400 shadow-inner">
+                    <button type="button" onclick="togglePasscodeVisibility()" aria-label="إظهار كلمة السر" class="absolute left-4 top-1/2 -translate-y-1/2 text-rose-300/60 hover:text-rose-200"><i data-lucide="eye" class="w-5 h-5"></i></button>
                 </div>
-
-                <div id="unlockError" class="text-rose-400 text-xs hidden animate-bounce flex items-center justify-center gap-1">
-                    <i data-lucide="alert-circle" class="w-4 h-4"></i>
-                    <span>كلمة السر غير صحيحة يا إسراء يا حبيبتي، حاولي مجدداً!</span>
-                </div>
-
-                <button type="submit" class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold rounded-2xl shadow-lg shadow-rose-500/30 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
-                    <span>افتحي قلبي</span>
-                    <i data-lucide="key-round" class="w-4 h-4"></i>
-                </button>
+                <p id="unlockError" class="text-rose-300 text-xs hidden" role="alert" aria-live="polite"></p>
+                <button id="loginSubmit" type="submit" class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold rounded-2xl shadow-lg shadow-rose-500/30 transition-all flex items-center justify-center gap-2"><span>افتحي قلبي</span><i data-lucide="key-round" class="w-4 h-4"></i></button>
             </form>
-
-            <div class="pt-2 border-t border-rose-500/20 flex justify-center items-center text-xs text-rose-300/70">
-                <button type="button" onclick="showHint()" class="hover:text-rose-100 underline flex items-center gap-1">
-                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> هل تحتاجين تلميحاً؟
-                </button>
-            </div>
-            <p id="hintText" class="text-xs text-rose-200 bg-rose-950/60 p-2.5 rounded-xl border border-rose-500/20 hidden">تلميح: تاريخ أول لحظة حب ما بينا (3826)</p>
+            <p class="text-xs text-rose-200/70 border-t border-rose-500/20 pt-3">الدخول لحسابينا بس ❤️</p>
         </div>
     </div>
  
@@ -149,32 +136,33 @@
 
         <!-- Navigation Bar -->
         <nav class="sticky top-0 z-40 glass-panel border-b border-rose-950/50 shadow-sm transition-all duration-300">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <a href="#" class="font-aref text-2xl sm:text-3xl font-bold bg-gradient-to-r from-rose-400 to-pink-400 bg-clip-text text-transparent flex items-center gap-2">
+            <div class="w-full mx-auto px-4 lg:px-6 min-h-20 flex items-center justify-between gap-6">
+                <a href="#" class="shrink-0 whitespace-nowrap font-aref text-xl sm:text-2xl font-bold bg-gradient-to-r from-rose-400 to-pink-400 bg-clip-text text-transparent flex items-center gap-2">
                     <span>حبنا الأبدي يا بطتي </span>
                     <i data-lucide="heart" class="w-5 h-5 text-rose-500 fill-rose-500 inline"></i>
                 </a>
 
                 <!-- Nav Links -->
-                <div class="hidden md:flex items-center gap-6 text-sm font-medium">
-                    <a href="#hero" class="hover:text-rose-400 transition-colors">عشقنا</a>
-                    <a href="#letter" class="hover:text-rose-400 transition-colors">رسالتي لكِ</a>
-                    <a href="#counter" class="hover:text-rose-400 transition-colors">عداد أيامنا</a>
-                    <a href="#timeline" class="hover:text-rose-400 transition-colors">شريط ذكرياتنا</a>
-                    <a href="#gallery" class="hover:text-rose-400 transition-colors">معرض الصور</a>
-                    <a href="#love-jar" class="hover:text-rose-400 transition-colors">برطمان الحب</a>
-                    <a href="gallery.html" class="hover:text-rose-400 transition-colors">ألبوم ذكرياتنا</a>
-                    <a href="surprises.html"class="hover:text-rose-400 transition-colors"> 🎁 عالم مفاجآتنا</a>
+                <div class="hidden md:flex flex-1 min-w-0 items-center justify-start gap-7 px-2 py-3 text-sm font-medium whitespace-nowrap overflow-x-auto">
+                    <a href="#hero" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">عشقنا</a>
+                    <a href="#letter" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">رسالتي لكِ</a>
+                    <a href="#counter" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">عداد أيامنا</a>
+                    <a href="#timeline" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">شريط ذكرياتنا</a>
+                    <a href="#gallery" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">معرض الصور</a>
+                    <a href="#love-jar" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">برطمان الحب</a>
+                    <a href="gallery.html" class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors">ألبوم ذكرياتنا</a>
+                    <a href="surprises.html"class="shrink-0 whitespace-nowrap hover:text-rose-400 transition-colors"> 🎁 عالم مفاجآتنا</a>
                     <a href="letters.html" aria-current="page">رسايلنا <span class="emoji" aria-hidden="true" style="color:initial;background:none;-webkit-background-clip:initial;background-clip:initial;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;">💌</span></a>
                 </div>
 
                 <!-- Control Buttons -->
-                <div class="flex items-center gap-3">
+                <div class="shrink-0 flex items-center gap-3">
                     <button id="musicBtn" onclick="toggleAudio()" class="p-2.5 rounded-full bg-rose-900/50 text-rose-300 hover:scale-105 transition-transform relative" title="تشغيل الموسيقى">
                         <i id="musicIcon" data-lucide="music" class="w-4 h-4"></i>
                         <span id="musicPulse" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full animate-ping hidden"></span>
                     </button>
 
+                    <button id="mainSignOut" type="button" hidden title="تسجيل الخروج" class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-rose-500/40 bg-rose-900/50 text-rose-100 hover:bg-rose-700 text-xs font-semibold">🚪 خروج</button>
                     <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-rose-300">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
@@ -492,67 +480,11 @@
 
 //.........................
 
-        const FIXED_PASSCODE = "3826";
-
-// Remember that the website has been unlocked
-const UNLOCK_KEY = "ourLoveSiteUnlocked";
-
-// Automatically unlock if the password was entered before
-function checkPreviousUnlock() {
-    try {
-        if (sessionStorage.getItem(UNLOCK_KEY) === "true") {
-            const lockScreen = document.getElementById('lockScreen');
-            const mainContent = document.getElementById('mainContent');
-
-            lockScreen.style.display = 'none';
-            mainContent.classList.remove('opacity-0');
-        }
-    } catch (error) {
-        console.warn("Session storage unavailable:", error);
-    }
-}
-
-checkPreviousUnlock();
-
-
-//............................
-
-        function unlockSite(e) {
-            e.preventDefault();
-            const input = document.getElementById('passcodeInput').value.trim().toLowerCase();
-
-            if (input === FIXED_PASSCODE || input === "إسراء" || input === "اسراء") {
-                // Save successful unlock for this browser session
-try {
-    sessionStorage.setItem("ourLoveSiteUnlocked", "true");
-} catch (error) {
-    console.warn("Could not save the session:", error);
-}
-                const lockScreen = document.getElementById('lockScreen');
-                const mainContent = document.getElementById('mainContent');
-                
-                lockScreen.classList.add('opacity-0', 'pointer-events-none');
-                setTimeout(() => {
-                    lockScreen.style.display = 'none';
-                    mainContent.classList.remove('opacity-0');
-                    spawnHeartBurst();
-                }, 700);
-            } else {
-                const err = document.getElementById('unlockError');
-                err.classList.remove('hidden');
-                setTimeout(() => err.classList.add('hidden'), 3500);
-            }
-        }
-
+        // Firebase handles login. No hardcoded passcodes or sessionStorage bypass.
         function togglePasscodeVisibility() {
             const input = document.getElementById('passcodeInput');
             input.type = input.type === 'password' ? 'text' : 'password';
         }
-
-        function showHint() {
-            document.getElementById('hintText').classList.toggle('hidden');
-        }
-
         /* ================= 2. UI TOGGLES ================= */
         function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
 
@@ -698,5 +630,6 @@ try {
 
         window.onload = function() { animateParticles(); };
     </script>
+    <script type="module" src="main-auth.js"></script>
 </body>
 </html>
