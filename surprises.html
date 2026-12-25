@@ -8,18 +8,17 @@
 </head>
 <body>
   <header class="site-header wrap">
-    <a class="brand" href="index.html">❤️ عالمنا الفلاحي</a>
+    <a class="brand" href="Main-Site.html">❤️ عالمنا الفلاحي</a>
     <nav>
-      <a href="index.html">🏠 الرئيسية</a>
+      <a href="Main-Site.html">🏠 الرئيسية</a>
       <a href="gallery.html">📸 ألبومنا</a>
-      </a>
-       <a href="letters.html" aria-current="page">رسايلنا <span class="emoji" aria-hidden="true" style="color:initial;background:none;-webkit-background-clip:initial;background-clip:initial;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;">💌</span></a>
+      <a href="letters.html">رسايلنا <span class="emoji" aria-hidden="true" style="color:initial;background:none;-webkit-background-clip:initial;background-clip:initial;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;">💌</span></a>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <span class="chip">✨ ست مفاجآت مخصوص ليكي يا بطتي ✨</span>
+      <span class="chip">✨  مفاجآت كتييير مخصوص ليكي يا بطتي ✨</span>
       <h1>دُنيا صغيرة كلها حب ❤️</h1>
       <p>اختاري باب من أبواب المفاجآت، وكل باب وراه حاجة حلوة لينا سوا.</p>
     </section>
@@ -31,6 +30,8 @@
       <a href="#dreams">💍 أحلامنا</a>
       <a href="#quiz">🎮 تعرفيني؟</a>
       <a href="#envelopes">💌 افتحي لما</a>
+      <a href="#coupons">🎟️ كوبونات الحب</a>
+      <a href="#likely">🤔 مين فينا أكتر؟</a>
     </nav>
 
     <section class="panel" id="box">
@@ -114,6 +115,62 @@
       <div class="envelope-grid" id="envelopeGrid"></div>
       <div id="envelopeResult" class="result letter-result" aria-live="polite">
         اختاري جواب من الظرف اللي محتاجاه دلوقتي 💗
+      </div>
+    </section>
+
+    <!-- 07: Love Coupons -->
+    <section class="panel" id="coupons">
+      <div class="section-head">
+        <span>LOVE COUPONS / 07</span>
+        <h2>🎟️ كوبونات الحب</h2>
+        <p id="couponIntro">لكل واحد كوبوناته الخاصة، وبتتشحن تلقائيًا كل 24 ساعة. طلّع كود من 6 حروف وأرقام والطرف التاني يأكده ❤️</p>
+      </div>
+      <div id="couponGrid" class="coupon-grid" aria-live="polite"></div>
+      <form id="redeemCouponForm" class="coupon-redeem-form">
+        <label for="redeemCouponCode">🔑 تأكيد استخدام كوبون بكود الطرف التاني</label>
+        <div class="coupon-redeem-row">
+          <input id="redeemCouponCode" type="text" maxlength="6" minlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off" dir="ltr" placeholder="ABC123" required>
+          <button type="submit" class="btn">تأكيد الكوبون ✅</button>
+        </div>
+      </form>
+      <p id="couponStatus" class="fine" role="status" aria-live="polite"></p>
+      <div class="coupon-admin-bar" id="couponAdminBar" hidden>
+        <span class="fine">⚡ تحكم لؤي فقط:</span>
+        <button type="button" class="btn secondary" id="rechargeMineBtn">شحن كوبوناتي الآن 🔄</button>
+        <button type="button" class="btn secondary" id="rechargeEsraaBtn">شحن كوبونات إسراء الآن 🔄</button>
+      </div>
+      <div class="coupon-history-toggle">
+        <button type="button" class="btn secondary" id="toggleCouponHistory" aria-expanded="false" aria-controls="couponHistoryPanel">
+          إظهار حالة الكوبونات والسجل 📜
+        </button>
+      </div>
+      <section class="coupon-history" id="couponHistoryPanel" aria-labelledby="couponHistoryHeading" hidden>
+        <h3 id="couponHistoryHeading">📜 حالة الكوبونات وسجل الاستخدام</h3>
+        <div id="couponSummary" class="coupon-summary" aria-live="polite"></div>
+        <ol id="couponHistoryList" class="coupon-history-list"></ol>
+      </section>
+    </section>
+
+    <!-- 08: Who is more likely -->
+    <section class="panel" id="likely">
+      <div class="section-head">
+        <span>WHO'S MORE LIKELY / 08</span>
+        <h2>🤔 مين فينا أكتر؟</h2>
+        <p>كل واحد يختار إجابته من موبايله، ونشوف رأينا متفق ولا لأ!</p>
+      </div>
+      <div class="likely-card">
+        <span id="likelyCounter" class="question-pill">سؤال 1 من 8</span>
+        <h3 id="likelyQuestion">مين فينا بيتأخر عن ميعاده أكتر؟ ⏰</h3>
+        <div class="likely-choices">
+          <button type="button" class="btn likely-choice" data-pick="loay">👨🏻 لؤي</button>
+          <button type="button" class="btn likely-choice" data-pick="esraa">👩🏻 إسراء</button>
+        </div>
+        <div id="likelyResult" class="result" aria-live="polite">اختاري إجابتك ❤️</div>
+        <div class="likely-controls">
+          <button type="button" class="btn secondary" id="likelyPrev">⬅ السابق</button>
+          <button type="button" class="btn secondary" id="likelyNext">التالي ➡</button>
+          <button type="button" class="btn secondary" id="likelyReset">مسح الإجابات واللعب تاني 🔄</button>
+        </div>
       </div>
     </section>
   </main>
